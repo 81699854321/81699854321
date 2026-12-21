@@ -247,3 +247,101 @@ and tests individual steps of the table construction on small inputs.
 
 
 
+
+
+---
+
+### 5. Smale's Mean Value Constants
+
+*Low Degrees, First Failure, and Coefficient Growth*
+
+**Author:** Pengyu Zhu
+
+**Date:** December 22, 2026
+
+**Status:** Preprint
+
+[Read the full paper (PDF)](https://github.com/81699854321/81699854321/blob/main/5-Smale%E2%80%99s%20mean%20value%20constants/smale_mean_value.pdf)
+
+#### Abstract
+
+Let $p$ be a complex polynomial of degree $n\geq 2$ with $p(0)=0$ and $p'(0)=1$.
+Smale's mean value problem asks for the best upper bound on the
+smallest modulus of $p(c)/c$ among the critical points $c$. We write
+
+$$
+S(p)=\min_{p'(c)=0}\left|\frac{p(c)}{c}\right|,
+\qquad K_n=\sup_p S(p).
+$$
+
+For $p(z)=z-z^n/n$, every critical point gives the same ratio
+$p(c)/c=1-1/n$.
+
+**What is the smallest degree in which the minimum exceeds this value?**
+
+We prove that $K_n$ increases strictly with $n$ and that all critical
+ratios of an extremizer have the same modulus. Rational sum-of-squares
+certificates give the sharp values
+
+$$
+K_6=\frac{5}{6},\qquad K_7=\frac{6}{7},\qquad K_8=\frac{7}{8}.
+$$
+
+In each of these degrees, $S(p)=K_n$ holds precisely for $p(z)=z+Cz^n$
+with $C\neq 0$. In degree nine, we obtain $8/9\leq K_9<0.89694195$.
+
+Combining explicit constructions with strict monotonicity, we obtain
+
+$$
+K_n>1-\frac{1}{n}\quad(n\geq 873),
+\qquad K_n>1\quad(n\geq 1101).
+$$
+
+One counterexample of degree 873 has **872 distinct critical points**, so
+every critical point is simple.
+
+#### Why degree 873?
+
+In one family with a tenfold critical point, the degree-872 example
+falls short of $1-1/n$ by about $3.21\times 10^{-9}$. At degree 873,
+the corresponding example exceeds it by about $3.73\times 10^{-6}$.
+
+This narrow crossing leaves open the possibility of an earlier
+counterexample in another family. If $d_{\star}$ and $d_1$ denote the first
+degrees for which $K_n>1-1/n$ and $K_n>1$, respectively, our bounds are
+
+$$
+9\leq d_{\star}\leq 873,\qquad 13\leq d_1\leq 1101.
+$$
+
+Both exact thresholds remain open.
+
+<details>
+<summary>A criterion across degrees and the growth of coefficients</summary>
+
+Both $K_n$ and the proposed bound $1-1/n$ increase with $n$. Thus even a proof
+of $K_{872}=871/872$ would leave the smaller degrees unsettled.
+We give a single criterion for the first failure in terms of the
+number of variables appearing in monomials of a resultant expansion.
+
+We also study a dilation-invariant coefficient norm $R(p)$ that vanishes
+exactly on the family $z+Cz^n$. For any sequence of counterexamples
+with degrees tending to infinity, we prove
+
+$$
+R(p)\gg\frac{(\log n)^{3/2}}{\sqrt{\log\log n}}.
+$$
+
+For every fixed $b$ with $1<b<4$, the least possible norm among
+degree-$n$ polynomials with $S(p)\geq b$ has order $n^2$.
+
+</details>
+
+**Keywords:** Smale's mean value conjecture, critical points, extremal
+polynomials, resultants, sums of squares, interval arithmetic.
+
+#### Original Problem
+
+S. Smale, [*The fundamental theorem of algebra and complexity theory*](https://doi.org/10.1090/S0273-0979-1981-14858-8),
+*Bulletin of the American Mathematical Society* **4** (1981), no. 1, 1–36.
+
