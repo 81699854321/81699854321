@@ -246,37 +246,74 @@ and tests individual steps of the table construction on small inputs.
 </details>
 
 
+---
 
+### 4. Monochromatic Three-Term Progressions of Unit Step in Euclidean Space
+
+We also find a sharp distinction between open and closed balls.
+In every dimension $d\geq 3$, two colors suffice on the open ball
+of radius $3/2$, while the closed ball of the same radius requires
+exactly three.
+
+<details>
+<summary>How often must a monochromatic progression occur?</summary>
+
+For every three-coloring in dimension $d\geq 28$, we can choose a
+single unit vector $v$ and count the centers $x$ for which
+$x-v,x,x+v$ all have the same color. On the rescaled rational grids
+of Section 2, the upper limiting proportion of such centers exceeds
+
+$$
+\frac{1}{2\,000\,000}\quad(d=28),\qquad
+\frac{1}{250\,000}\quad(d\geq 29).
+$$
+
+The direction may depend on the coloring but stays fixed as the
+grids grow. The estimates concern proportions on finite grids. We make
+no claim about the Lebesgue density of the centers.
+
+</details>
+
+**Keywords:** Euclidean Ramsey theory, arithmetic progressions,
+chromatic number, spherical harmonics, computer-assisted proofs.
+
+#### Background
+
+Currier, Moore and Yip proved that every two-coloring of the plane
+contains a monochromatic three-term progression of unit step.
+Together with the hexagonal coloring, their theorem shows that the
+planar minimum is exactly three.
+
+G. Currier, K. Moore and C. H. Yip,
+[*Any two-coloring of the plane contains monochromatic 3-term arithmetic progressions*](https://arxiv.org/abs/2402.14197),
+*Combinatorica* **44** (2024), 1367–1380.
+
+<details>
+<summary>How to verify the upper bound in dimension 28</summary>
+
+Only the main verification archive is needed for the critical
+dimension bound. Extract `L3_29.zip` and `L3_28_checks.zip` into
+separate directories. Use Python 3.10 or later with assertions
+enabled, a C++17 compiler and `sha256sum`.
+
+1. In `L3_29`, follow Appendix B.2 to regenerate the two Boolean
+   formulas and replay both proofs. The two runs end at the empty
+   clause after 420,798 and 12,857,592 additions, respectively.
+2. In `L3_28_checks`, run `python3 run_checks.py` to reproduce the
+   seven archived checks.
+3. In the same directory, run the additional Python code in
+   Appendix B.3 to verify the strengthened frequency bound in
+   Theorem 2.1. The final check certifies eight intervals with
+   maximum subdivision depth seven.
+
+Appendix B.1 lists the files needed for the other results.
+
+</details>
 
 
 ---
 
 ### 5. Smale's Mean Value Constants
-
-*Low Degrees, First Failure, and Coefficient Growth*
-
-**Author:** Pengyu Zhu
-
-**Date:** December 22, 2026
-
-**Status:** Preprint
-
-[Read the full paper (PDF)](https://github.com/81699854321/81699854321/blob/main/5-Smale%E2%80%99s%20mean%20value%20constants/smale_mean_value.pdf)
-
-#### Abstract
-
-Let $p$ be a complex polynomial of degree $n\geq 2$ with $p(0)=0$ and $p'(0)=1$.
-Smale's mean value problem asks for the best upper bound on the
-smallest modulus of $p(c)/c$ among the critical points $c$. We write
-
-$$
-S(p)=\min_{p'(c)=0}\left|\frac{p(c)}{c}\right|,
-\qquad K_n=\sup_p S(p).
-$$
-
-For $p(z)=z-z^n/n$, every critical point gives the same ratio
-$p(c)/c=1-1/n$.
-
 **What is the smallest degree in which the minimum exceeds this value?**
 
 We prove that $K_n$ increases strictly with $n$ and that all critical
@@ -326,14 +363,10 @@ number of variables appearing in monomials of a resultant expansion.
 
 We also study a dilation-invariant coefficient norm $R(p)$ that vanishes
 exactly on the family $z+Cz^n$. For any sequence of counterexamples
-with degrees tending to infinity, we prove
+with degrees tending to infinity, we prove that $R(p)\gg (\log n)^{3/2}/\sqrt{\log\log n}$.
 
-$$
-R(p)\gg\frac{(\log n)^{3/2}}{\sqrt{\log\log n}}.
-$$
-
-For every fixed $b$ with $1<b<4$, the least possible norm among
-degree-$n$ polynomials with $S(p)\geq b$ has order $n^2$.
+For each fixed $b$ with $1<b<4$, the least possible norm among
+polynomials of degree $n$ satisfying $S(p)\geq b$ has order $n^2$.
 
 </details>
 
@@ -344,4 +377,3 @@ polynomials, resultants, sums of squares, interval arithmetic.
 
 S. Smale, [*The fundamental theorem of algebra and complexity theory*](https://doi.org/10.1090/S0273-0979-1981-14858-8),
 *Bulletin of the American Mathematical Society* **4** (1981), no. 1, 1–36.
-
