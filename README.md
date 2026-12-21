@@ -29,7 +29,7 @@ $\sum_{i=1}^{n}x_i=1$. Janous conjectured that
 $$
 \sum_{i=1}^{n}x_ix_{i+1}\cdots x_{i+k-1}
 \leq
-\max\left\{\frac{1}{k^k},\frac{1}{n^{k-1}}\right\},
+\max\left\lbrace\frac{1}{k^k},\frac{1}{n^{k-1}}\right\rbrace,
 $$
 
 where the indices are taken modulo $n$.
