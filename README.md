@@ -150,3 +150,100 @@ For the independent checks, extract the archive and follow the
 instructions in `README.txt` for `check_targets.py` and `verify_blocks.py`.
 
 </details>
+
+
+
+---
+
+### 3. The Arithmetic Complexity of Three-Generator Frobenius Numbers
+
+**Author:** Pengyu Zhu
+
+**Date:** December 21, 2026
+
+**Status:** Preprint
+
+[Read the full paper (PDF)](https://github.com/81699854321/81699854321/blob/main/3-Arithmetic%20complexity%20of%20ternary%20Frobenius%20number/The%20arithmetic%20complexity%20of%20ternary%20Frobenius%20numbers.pdf) · [Numerical checks (Python)](https://github.com/81699854321/81699854321/blob/main/3-Arithmetic%20complexity%20of%20ternary%20Frobenius%20number/Frobenius_checks.py)
+
+<!-- [LaTeX source](https://github.com/81699854321/81699854321/blob/main/3-Arithmetic%20complexity%20of%20ternary%20Frobenius%20number/Frobenius_Arithmetic.tex) -->
+
+#### Abstract
+
+For two coprime positive integers $a$ and $b$, the largest integer that
+cannot be written as a nonnegative integer combination of $a$ and $b$
+is $ab-a-b$.
+
+**Can a fixed number of arithmetic operations still suffice for three generators?**
+
+Let $g(a,b,c)$ denote the Frobenius number for nonnegative coefficients.
+Requiring all three coefficients to be positive gives
+
+$$
+f(a,b,c)=g(a,b,c)+a+b+c.
+$$
+
+For $1\leq a < b < c\leq X$ with $\gcd(a,b,c)=1$, let $C(X)$ be the
+minimum worst-case number of steps needed to compute $f$. We allow a
+different computation tree for each $X$. Each rational arithmetic
+operation, floor, integer remainder, ordinary gcd or comparison costs
+one step at arbitrary precision. Only $0$ and $1$ are free constants.
+
+We prove that **no fixed number of steps suffices**. More precisely,
+
+$$
+(\log\log X)^{1/3} \ll C(X) \ll \sqrt{\log X}.
+$$
+
+The lower bound holds even for pairwise coprime triples with $c=2a-1$
+when we only require an approximation of $f$ within a fixed factor.
+
+For the upper bound, we use Farey intervals to combine several
+Euclidean steps into a single batch. The operation count includes
+the cost of building the table of intervals. The optimal order of
+$C(X)$ remains open.
+
+When the generators are polynomials in an integer parameter, we also
+determine the growth exponent of $f$ from the degrees of a suitably
+chosen basis of polynomial relations.
+
+**Keywords:** Frobenius number, arithmetic complexity, computation trees,
+Farey sequences, numerical semigroups.
+
+#### Background
+
+In 1990, F. Curtis showed that no finite collection of polynomial
+formulas suffices to compute the three-generator Frobenius number.
+Our work asks what happens when we also allow floors, remainders
+and greatest common divisors.
+
+F. Curtis, [*On formulas for the Frobenius number of a numerical semigroup*](https://doi.org/10.7146/math.scand.a-12330),
+*Mathematica Scandinavica* **67** (1990), 190–192.
+
+<details>
+<summary>How to reproduce the numerical checks</summary>
+
+Download the Python script above and run it from the directory
+containing the file. It requires Python 3.9 or later and uses only
+the standard library.
+
+**Windows**
+
+```powershell
+py -3 Frobenius_checks.py
+```
+
+**macOS and Linux**
+
+```bash
+python3 Frobenius_checks.py
+```
+
+The script compares the batch algorithm with a shortest-path algorithm
+on all 135,739 admissible triples with $c\leq 100$. Five Farey orders
+give 678,695 comparisons. It also checks the examples in Section 12
+and tests individual steps of the table construction on small inputs.
+
+</details>
+
+
+
