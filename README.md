@@ -155,7 +155,7 @@ instructions in `README.txt` for `check_targets.py` and `verify_blocks.py`.
 
 ---
 
-### 3. The Arithmetic Complexity of Three-Generator Frobenius Numbers
+### 3. The Arithmetic Complexity of Ternary Frobenius Numbers
 
 **Author:** Pengyu Zhu
 
